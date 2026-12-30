@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>经络腧穴学 · 期末刷题与脏腑治咳复习</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --card: #ffffff;
+    --primary: #2b6b58;
+    --primary-light: #e8f3ef;
+    --accent: #c45c3e;
+    --accent-light: #fdf0ec;
+    --ok: #1f7a4c;
+    --ok-light: #e7f6ee;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e2da;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: 84px;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: linear-gradient(135deg, #235949, #2f7560);
+    color: #fff;
+    padding: 14px 16px 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  }
+  header h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  header .sub {
+    font-size: 12px;
+    opacity: 0.88;
+    margin-top: 2px;
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .tab-btn {
+    flex: 1;
+    border: none;
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    padding: 8px 6px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: #fff;
+    color: var(--primary);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px;
+  }
+
+  .panel { display: block; }
+  body.js-ready .panel { display: none; }
+  body.js-ready .panel.active { display: block; }
+  .ans-details { margin-top: 10px; }
+  .ans-sum {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 5px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .ans-sum::-webkit-details-marker { display: none; }
+  .js-only { display: none; }
+  body.js-ready .js-only { display: flex; }
+  .static-nav {
+    display: flex; gap: 6px; margin-top: 10px;
+  }
+  body.js-ready .static-nav { display: none; }
+  .static-nav a {
+    flex: 1; text-align: center; text-decoration: none;
+    background: rgba(255,255,255,0.18); color: #fff;
+    padding: 7px 6px; border-radius: 10px; font-size: 13px; font-weight: 600;
+  }
+
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+  .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    border: 1px solid var(--border);
+    background: #faf9f6;
+    color: var(--text);
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .pill.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .sec-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 18px 4px 10px;
+    padding-left: 10px;
+    border-left: 4px solid var(--primary);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  }
+  .q-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .q-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--primary-light);
+    color: var(--primary);
+    margin-right: 6px;
+    vertical-align: 1px;
+  }
+  .q-text {
+    font-size: 15px;
+    font-weight: 600;
+    flex: 1;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: #fcfbf9;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: left;
+    width: 100%;
+    color: var(--text);
+  }
+  .opt:active { transform: scale(0.99); }
+  .opt-key {
+    min-width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #ece9e1;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .opt.selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+  .opt.selected .opt-key {
+    background: var(--primary);
+    color: #fff;
+  }
+  .opt.correct {
+    border-color: var(--ok);
+    background: var(--ok-light);
+  }
+  .opt.correct .opt-key {
+    background: var(--ok);
+    color: #fff;
+  }
+  .opt.wrong {
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+  .opt.wrong .opt-key {
+    background: var(--accent);
+    color: #fff;
+  }
+  .q-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    gap: 8px;
+  }
+  .btn-sm {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--primary);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-sm.primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .exp-box {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8f7f3;
+    border-left: 3px solid var(--primary);
+    font-size: 13px;
+    color: #374151;
+  }
+  .exp-box.show { display: block; }
+  .exp-box strong { color: var(--primary); }
+
+  .shared-opts {
+    background: #f1f7f4;
+    border: 1px dashed #9fc5b8;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+
+  /* Study cards / Accordions */
+  details.acc {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  details.acc summary {
+    padding: 13px 14px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+  }
+  details.acc summary::-webkit-details-marker { display: none; }
+  details.acc summary::after {
+    content: "＋";
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 16px;
+  }
+  details.acc[open] summary::after { content: "－"; }
+  details.acc[open] summary {
+    border-bottom: 1px solid var(--border);
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+  .acc-body {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+  .acc-body ul {
+    margin: 6px 0;
+    padding-left: 18px;
+  }
+  .acc-body li { margin-bottom: 6px; }
+  .kv-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .kv-item {
+    background: #faf9f6;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+  }
+  .kv-title {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 14.5px;
+    margin-bottom: 4px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: var(--accent-light);
+    color: var(--accent);
+    margin-left: 4px;
+    font-weight: 600;
+  }
+  .tag.green {
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+  .note-box {
+    background: #fff8ec;
+    border: 1px solid #f2d9a6;
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 13px;
+    color: #6b4e16;
+    margin-bottom: 12px;
+  }
+
+  /* Sticky bottom bar */
+  .bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--border);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    z-index: 30;
+  }
+  .score-info {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .score-info span { color: var(--primary); font-size: 16px; }
+  .bar-btns { display: flex; gap: 6px; }
+  .bar-btn {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 13px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .bar-btn.submit { background: var(--primary); color: #fff; }
+  .bar-btn.reset { background: #ece9e1; color: var(--text); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>经络腧穴学 · 期末手机刷题本</h1>
+  <div class="sub">100分仿真自测 · 五脏六腑治咳专题 · 教材原文核对版</div>
+  <div class="static-nav">
+    <a href="#panel-quiz">📝 刷题自测</a>
+    <a href="#panel-cough">🫁 脏腑治咳</a>
+    <a href="#panel-notes">📚 必背速查</a>
+  </div>
+  <div class="tabs js-only">
+    <button class="tab-btn active" onclick="switchTab('quiz', this)">📝 刷题自测</button>
+    <button class="tab-btn" onclick="switchTab('cough', this)">🫁 脏腑治咳</button>
+    <button class="tab-btn" onclick="switchTab('notes', this)">📚 必背速查</button>
+  </div>
+</header>
+
+<main>
+  <!-- TAB 1: QUIZ -->
+  <section id="panel-quiz" class="panel active">
+    <div class="toolbar js-only">
+      <div class="pill-group" id="filter-pills">
+        <button class="pill active" onclick="setFilter('all', this)">全部(60题)</button>
+        <button class="pill" onclick="setFilter('single', this)">单选(30)</button>
+        <button class="pill" onclick="setFilter('match', this)">配伍(10)</button>
+        <button class="pill" onclick="setFilter('multi', this)">多选(5)</button>
+        <button class="pill" onclick="setFilter('judge', this)">判断(10)</button>
+        <button class="pill" onclick="setFilter('subjective', this)">简答/病案(5)</button>
+        <button class="pill" onclick="setFilter('wrong', this)">只看错题</button>
+      </div>
+    </div>
+    <div class="note-box">
+      💡 <strong>做题提示</strong>：客观题共 60 分（点击选项作答，自动保存进度）；简答 25 分 + 病案 15 分，可点“查看参考答案”对照背诵。卷面及格底线 <strong>43 分</strong>！
+    </div>
+    <div id="quiz-container">
+<div class="card" data-qid="1" data-type="single">
+  <div class="q-head"><div class="q-text"><span class="q-badge">单选 · 1分</span>1. 在针灸学发展史上，被称为“现存最早的针灸学专著”，并对针灸学进行第二次大总结的著作是</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(1, 'A', false)"><span class="opt-key">A</span><span>《黄帝内经》</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(1, 'B', false)"><span class="opt-key">B</span><span>《难经》</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(1, 'C', false)"><span class="opt-key">C</span><span>《针灸甲乙经》</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(1, 'D', false)"><span class="opt-key">D</span><span>《针灸大成》</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(1, 'E', false)"><span class="opt-key">E</span><span>《黄帝明堂经》</span></button>
+  </div>
+  <details class="ans-details" id="det-1">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：C</strong><br>魏晋皇甫谧《针灸甲乙经》载经穴349个，是现存最早针灸学专著，为第二次总结（第一次《内经》，第三次明·杨继洲《针灸大成》）。</div>  </details>
+</div>
+<div class="card" data-qid="2" data-type="single">
+  <div class="q-head"><div class="q-text"><span class="q-badge">单选 · 1分</span>2. 下列哪部著作首次确定了 361 个经穴，并一直沿用至现代？</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(2, 'A', false)"><span class="opt-key">A</span><span>《铜人腧穴针灸图经》</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(2, 'B', false)"><span class="opt-key">B</span><span>《针灸大成》</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(2, 'C', false)"><span class="opt-key">C</span><span>《针灸甲乙经》</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(2, 'D', false)"><span class="opt-key">D</span><span>《十四经发挥》</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(2, 'E', false)"><span class="opt-key">E</span><span>《针灸逢源》</span></button>
+  </div>
+  <details class="ans-details" id="det-2">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：E</strong><br>清·李学川《针灸逢源》载经穴361个，沿用至今（教材 p.43）。</div>  </details>
+</div>
+<div class="card" data-qid="3" data-type="single">
+  <div class="q-head"><div class="q-text"><span class="q-badge">单选 · 1分</span>3. 十二经脉在四肢分布中，足厥阴肝经与足太阴脾经发生交叉、位置互换的部位是</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(3, 'A', false)"><span class="opt-key">A</span><span>内踝上 3 寸</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(3, 'B', false)"><span class="opt-key">B</span><span>内踝上 5 寸</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(3, 'C', false)"><span class="opt-key">C</span><span>内踝上 7 寸</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(3, 'D', false)"><span class="opt-key">D</span><span>内踝上 8 寸</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(3, 'E', false)"><span class="opt-key">E</span><span>膝关节内侧</span></button>
+  </div>
+  <details class="ans-details" id="det-3">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：D</strong><br>在小腿下半部及足部，足厥阴排在足太阴之前，至内踝上 8 寸处交叉到足太阴之后（教材 p.49–50）。</div>  </details>
+</div>
+<div class="card" data-qid="4" data-type="single">
+  <div class="q-head"><div class="q-text"><span class="q-badge">单选 · 1分</span>4. 下列关于十二经脉衔接（交接）规律的叙述，错误的是</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(4, 'A', false)"><span class="opt-key">A</span><span>手太阴肺经与手阳明大肠经在食指端交接</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(4, 'B', false)"><span class="opt-key">B</span><span>手足阳明经在鼻旁交接</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(4, 'C', false)"><span class="opt-key">C</span><span>手足太阳经在目内眦交接</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(4, 'D', false)"><span class="opt-key">D</span><span>足太阴脾经与手少阴心经在心中交接</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(4, 'E', false)"><span class="opt-key">E</span><span>足少阴肾经与手太阴肺经在肺中交接</span></button>
+  </div>
+  <details class="ans-details" id="det-4">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：E</strong><br>应为足厥阴肝经与手太阴肺经交接于肺中；足少阴肾经与手厥阴心包经交接于胸中（教材 p.52）。</div>  </details>
+</div>
+<div class="card" data-qid="5" data-type="single">
+  <div class="q-head"><div class="q-text"><span class="q-badge">单选 · 1分</span>5. 十二经别“离、入、出、合”的分布特点，在生理功能上特别突出了哪两个部位的重要性？</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(5, 'A', false)"><span class="opt-key">A</span><span>肺与胸</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(5, 'B', false)"><span class="opt-key">B</span><span>心与头</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(5, 'C', false)"><span class="opt-key">C</span><span>脾与胃</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(5, 'D', false)"><span class="opt-key">D</span><span>肝与肾</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(5, 'E', false)"><span class="opt-key">E</span><span>胸与腹</span></button>
+  </div>
+  <details class="ans-details" id="det-5">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：B</strong><br>十二经别沟通表里两经，加强脏腑联系，突出了心和头的重要性（教材 p.54）。</div>  </details>
+</div>
+<div class="card" data-qid="6" data-type="single">
+  <div class="q-head"><div class="q-text"><span class="q-badge">单选 · 1分</span>6. 既能治疗泄泻，又能治疗便秘，最能体现腧穴“双向良性调节”特殊作用的腧穴是</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(6, 'A', false)"><span class="opt-key">A</span><span>至阴</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(6, 'B', false)"><span class="opt-key">B</span><span>天枢</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(6, 'C', false)"><span class="opt-key">C</span><span>睛明</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(6, 'D', false)"><span class="opt-key">D</span><span>迎香</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(6, 'E', false)"><span class="opt-key">E</span><span>养老</span></button>
+  </div>
+  <details class="ans-details" id="det-6">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：B</strong><br>天枢泄泻可止泻、便秘可通便，体现双向调节作用（教材 p.67）。</div>  </details>
+</div>
+<div class="card" data-qid="7" data-type="single">
+  <div class="q-head"><div class="q-text"><span class="q-badge">单选 · 1分</span>7. 下列属于足三阴经共同主治病症的是</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(7, 'A', false)"><span class="opt-key">A</span><span>咽喉病、热病</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(7, 'B', false)"><span class="opt-key">B</span><span>侧头、胁肋病</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(7, 'C', false)"><span class="opt-key">C</span><span>前阴病、妇科病</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(7, 'D', false)"><span class="opt-key">D</span><span>后头、项背病</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(7, 'E', false)"><span class="opt-key">E</span><span>胸部、神志病</span></button>
+  </div>
+  <details class="ans-details" id="det-7">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：C</strong><br>足三阴经（脾、肝、肾）在分经主治规律中共主前阴病、妇科病。</div>  </details>
+</div>
+<div class="card" data-qid="8" data-type="single">
+  <div class="q-head"><div class="q-text"><span class="q-badge">单选 · 1分</span>8. 根据《难经·六十八难》，五输穴中主治“喘咳寒热”的是</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(8, 'A', false)"><span class="opt-key">A</span><span>井穴</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(8, 'B', false)"><span class="opt-key">B</span><span>荥穴</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(8, 'C', false)"><span class="opt-key">C</span><span>输穴</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(8, 'D', false)"><span class="opt-key">D</span><span>经穴</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(8, 'E', false)"><span class="opt-key">E</span><span>合穴</span></button>
+  </div>
+  <details class="ans-details" id="det-8">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：D</strong><br>井主心下满，荥主身热，俞主体重节痛，经主喘咳寒热，合主逆气而泄（教材 p.72）。</div>  </details>
+</div>
+<div class="card" data-qid="9" data-type="single">
+  <div class="q-head"><div class="q-text"><span class="q-badge">单选 · 1分</span>9. 根据《难经·六十九难》“虚则补其母，实则泻其子”原则，肺经实证咳嗽应选用</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(9, 'A', false)"><span class="opt-key">A</span><span>少商</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(9, 'B', false)"><span class="opt-key">B</span><span>鱼际</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(9, 'C', false)"><span class="opt-key">C</span><span>太渊</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(9, 'D', false)"><span class="opt-key">D</span><span>经渠</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(9, 'E', false)"><span class="opt-key">E</span><span>尺泽</span></button>
+  </div>
+  <details class="ans-details" id="det-9">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：E</strong><br>肺属金，金生水，实则泻其子，取肺经合水穴尺泽；虚则补其母取太渊（教材 p.72）。</div>  </details>
+</div>
+<div class="card" data-qid="10" data-type="single">
+  <div class="q-head"><div class="q-text"><span class="q-badge">单选 · 1分</span>10. 下列原络配穴组合中，配对正确的是</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(10, 'A', false)"><span class="opt-key">A</span><span>太渊配列缺</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(10, 'B', false)"><span class="opt-key">B</span><span>合谷配列缺</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(10, 'C', false)"><span class="opt-key">C</span><span>太冲配阳陵泉</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(10, 'D', false)"><span class="opt-key">D</span><span>神门配内关</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(10, 'E', false)"><span class="opt-key">E</span><span>太溪配昆仑</span></button>
+  </div>
+  <details class="ans-details" id="det-10">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：B</strong><br>大肠经原穴合谷 + 表里经（肺经）络穴列缺，构成原络配穴。</div>  </details>
+</div>
+<div class="card" data-qid="11" data-type="single">
+  <div class="q-head"><div class="q-text"><span class="q-badge">单选 · 1分</span>11. 阴经郄穴多用于治疗血证，下列专治急性咳血的肺经郄穴是</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(11, 'A', false)"><span class="opt-key">A</span><span>尺泽</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(11, 'B', false)"><span class="opt-key">B</span><span>孔最</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(11, 'C', false)"><span class="opt-key">C</span><span>列缺</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(11, 'D', false)"><span class="opt-key">D</span><span>中都</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(11, 'E', false)"><span class="opt-key">E</span><span>梁丘</span></button>
+  </div>
+  <details class="ans-details" id="det-11">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：B</strong><br>孔最为手太阴肺经郄穴，阴经郄穴多治血证，如孔最治咳血（教材 p.74）。</div>  </details>
+</div>
+<div class="card" data-qid="12" data-type="single">
+  <div class="q-head"><div class="q-text"><span class="q-badge">单选 · 1分</span>12. 位于第 4 胸椎棘突下，后正中线旁开 1.5 寸的背俞穴是</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(12, 'A', false)"><span class="opt-key">A</span><span>肺俞</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(12, 'B', false)"><span class="opt-key">B</span><span>心俞</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(12, 'C', false)"><span class="opt-key">C</span><span>厥阴俞</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(12, 'D', false)"><span class="opt-key">D</span><span>督俞</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(12, 'E', false)"><span class="opt-key">E</span><span>膈俞</span></button>
+  </div>
+  <details class="ans-details" id="det-12">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：C</strong><br>T3 肺俞、T4 厥阴俞（心包之背俞穴）、T5 心俞，切勿弄混（教材 p.228）。</div>  </details>
+</div>
+<div class="card" data-qid="13" data-type="single">
+  <div class="q-head"><div class="q-text"><span class="q-badge">单选 · 1分</span>13. 下列募穴中，位于任脉（单穴）的是</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(13, 'A', false)"><span class="opt-key">A</span><span>中府</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(13, 'B', false)"><span class="opt-key">B</span><span>期门</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(13, 'C', false)"><span class="opt-key">C</span><span>章门</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(13, 'D', false)"><span class="opt-key">D</span><span>天枢</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(13, 'E', false)"><span class="opt-key">E</span><span>膻中</span></button>
+  </div>
+  <details class="ans-details" id="det-13">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：E</strong><br>膻中（心包募）在任脉为单穴；中府/期门/章门/天枢均为双穴（教材 p.76）。</div>  </details>
+</div>
+<div class="card" data-qid="14" data-type="single">
+  <div class="q-head"><div class="q-text"><span class="q-badge">单选 · 1分</span>14. 八会穴中，“脉会”和“气会”分别是</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(14, 'A', false)"><span class="opt-key">A</span><span>太渊、膻中</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(14, 'B', false)"><span class="opt-key">B</span><span>膈俞、膻中</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(14, 'C', false)"><span class="opt-key">C</span><span>太渊、中脘</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(14, 'D', false)"><span class="opt-key">D</span><span>阳陵泉、大杼</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(14, 'E', false)"><span class="opt-key">E</span><span>章门、中脘</span></button>
+  </div>
+  <details class="ans-details" id="det-14">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：A</strong><br>脉会太渊，气会膻中（教材 p.77）。</div>  </details>
+</div>
+<div class="card" data-qid="15" data-type="single">
+  <div class="q-head"><div class="q-text"><span class="q-badge">单选 · 1分</span>15. 下列八脉交会穴配对中，主治“肺系、咽喉、胸膈”疾患的是</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(15, 'A', false)"><span class="opt-key">A</span><span>公孙配内关</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(15, 'B', false)"><span class="opt-key">B</span><span>后溪配申脉</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(15, 'C', false)"><span class="opt-key">C</span><span>外关配足临泣</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(15, 'D', false)"><span class="opt-key">D</span><span>列缺拍照海</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(15, 'E', false)"><span class="opt-key">E</span><span>内关配列缺</span></button>
+  </div>
+  <details class="ans-details" id="det-15">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：D</strong><br>列缺（通任脉）配照海（通阴跷脉）治咽喉、胸膈、肺病及阴虚内热（教材 p.78）。</div>  </details>
+</div>
+<div class="card" data-qid="16" data-type="single">
+  <div class="q-head"><div class="q-text"><span class="q-badge">单选 · 1分</span>16. 《素问·咳论》云：“五脏六腑皆令人咳，非独肺也。”其中“治腑者，治其合”指的是选用</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(16, 'A', false)"><span class="opt-key">A</span><span>背俞穴</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(16, 'B', false)"><span class="opt-key">B</span><span>募穴</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(16, 'C', false)"><span class="opt-key">C</span><span>下合穴</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(16, 'D', false)"><span class="opt-key">D</span><span>原穴</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(16, 'E', false)"><span class="opt-key">E</span><span>络穴</span></button>
+  </div>
+  <details class="ans-details" id="det-16">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：C</strong><br>教材 p.80 原文引《素问·咳论》“治府者，治其合”，说明下合穴是治疗六腑病症的主要穴位。</div>  </details>
+</div>
+<div class="card" data-qid="17" data-type="single">
+  <div class="q-head"><div class="q-text"><span class="q-badge">单选 · 1分</span>17. 根据“治腑者治其合”，治疗三焦咳（咳而腹满，不欲饮食）应首选的下合穴是</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(17, 'A', false)"><span class="opt-key">A</span><span>上巨虚</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(17, 'B', false)"><span class="opt-key">B</span><span>下巨虚</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(17, 'C', false)"><span class="opt-key">C</span><span>委中</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(17, 'D', false)"><span class="opt-key">D</span><span>委阳</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(17, 'E', false)"><span class="opt-key">E</span><span>阳陵泉</span></button>
+  </div>
+  <details class="ans-details" id="det-17">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：D</strong><br>三焦下合穴为委阳（腘横纹上，股二头肌腱内侧缘，教材 p.79）。</div>  </details>
+</div>
+<div class="card" data-qid="18" data-type="single">
+  <div class="q-head"><div class="q-text"><span class="q-badge">单选 · 1分</span>18. 根据“治脏者治其俞”，治疗肝咳（咳则两胁下痛）最常选用的本经输（原）穴与背俞穴是</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(18, 'A', false)"><span class="opt-key">A</span><span>太白、脾俞</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(18, 'B', false)"><span class="opt-key">B</span><span>太冲、肝俞</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(18, 'C', false)"><span class="opt-key">C</span><span>太溪、肾俞</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(18, 'D', false)"><span class="opt-key">D</span><span>神门、心俞</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(18, 'E', false)"><span class="opt-key">E</span><span>太渊、肺俞</span></button>
+  </div>
+  <details class="ans-details" id="det-18">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：B</strong><br>肝经输/原穴为太冲，肝背俞穴为肝俞（T9 旁开 1.5 寸）。</div>  </details>
+</div>
+<div class="card" data-qid="19" data-type="single">
+  <div class="q-head"><div class="q-text"><span class="q-badge">单选 · 1分</span>19. 骨度分寸法中，胸剑联合中点至脐中、脐中至耻骨联合上缘的折量寸分别是</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(19, 'A', false)"><span class="opt-key">A</span><span>9 寸、8 寸</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(19, 'B', false)"><span class="opt-key">B</span><span>8 寸、5 寸</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(19, 'C', false)"><span class="opt-key">C</span><span>9 寸、5 寸</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(19, 'D', false)"><span class="opt-key">D</span><span>8 寸、6 寸</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(19, 'E', false)"><span class="opt-key">E</span><span>12 寸、5 寸</span></button>
+  </div>
+  <details class="ans-details" id="det-19">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：B</strong><br>胸腹骨度“9-8-5”：天突至胸剑联合 9 寸，胸剑联合至脐中 8 寸，脐中至耻骨联合上缘 5 寸。</div>  </details>
+</div>
+<div class="card" data-qid="20" data-type="single">
+  <div class="q-head"><div class="q-text"><span class="q-badge">单选 · 1分</span>20. 骨度分寸法中，前发际正中至后发际正中、两额角发际（头维）之间的折量寸分别是</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(20, 'A', false)"><span class="opt-key">A</span><span>12 寸、9 寸</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(20, 'B', false)"><span class="opt-key">B</span><span>12 寸、8 寸</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(20, 'C', false)"><span class="opt-key">C</span><span>14 寸、9 寸</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(20, 'D', false)"><span class="opt-key">D</span><span>12 寸、6 寸</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(20, 'E', false)"><span class="opt-key">E</span><span>18 寸、9 寸</span></button>
+  </div>
+  <details class="ans-details" id="det-20">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：A</strong><br>前后发际正中 12 寸，两额角发际（头维）之间 9 寸。</div>  </details>
+</div>
+<div class="card" data-qid="21" data-type="single">
+  <div class="q-head"><div class="q-text"><span class="q-badge">单选 · 1分</span>21. 《灵枢·经脉》原文中，循行“入下齿中，还出挟口，交人中，左之右，右之左”的经脉是</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(21, 'A', false)"><span class="opt-key">A</span><span>足阳明胃经</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(21, 'B', false)"><span class="opt-key">B</span><span>手阳明大肠经</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(21, 'C', false)"><span class="opt-key">C</span><span>手太阳小肠经</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(21, 'D', false)"><span class="opt-key">D</span><span>足少阳胆经</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(21, 'E', false)"><span class="opt-key">E</span><span>手少阳三焦经</span></button>
+  </div>
+  <details class="ans-details" id="det-21">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：B</strong><br>手阳明大肠经入下齿中，足阳明胃经入上齿中（教材 p.104）。</div>  </details>
+</div>
+<div class="card" data-qid="22" data-type="single">
+  <div class="q-head"><div class="q-text"><span class="q-badge">单选 · 1分</span>22. 《灵枢·经脉》原文中，“出肩解，绕肩胛，交肩上”描述的是哪条经脉的循行？</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(22, 'A', false)"><span class="opt-key">A</span><span>手阳明大肠经</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(22, 'B', false)"><span class="opt-key">B</span><span>手少阳三焦经</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(22, 'C', false)"><span class="opt-key">C</span><span>手太阳小肠经</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(22, 'D', false)"><span class="opt-key">D</span><span>足太阳膀胱经</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(22, 'E', false)"><span class="opt-key">E</span><span>足少阳胆经</span></button>
+  </div>
+  <details class="ans-details" id="det-22">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：C</strong><br>手太阳小肠经“出肩解，绕肩胛，交肩上”（教材 p.193）。</div>  </details>
+</div>
+<div class="card" data-qid="23" data-type="single">
+  <div class="q-head"><div class="q-text"><span class="q-badge">单选 · 1分</span>23. 下列经脉中，在《灵枢·经脉》原文里“入肺中，循喉咙，挟舌本”的是</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(23, 'A', false)"><span class="opt-key">A</span><span>足太阴脾经</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(23, 'B', false)"><span class="opt-key">B</span><span>足厥阴肝经</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(23, 'C', false)"><span class="opt-key">C</span><span>足少阴肾经</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(23, 'D', false)"><span class="opt-key">D</span><span>手太阴肺经</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(23, 'E', false)"><span class="opt-key">E</span><span>手少阴心经</span></button>
+  </div>
+  <details class="ans-details" id="det-23">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：C</strong><br>足少阴肾经“从肾上贯肝膈，入肺中，循喉咙，挟舌本”（教材 p.253）。</div>  </details>
+</div>
+<div class="card" data-qid="24" data-type="single">
+  <div class="q-head"><div class="q-text"><span class="q-badge">单选 · 1分</span>24. 经脉原文中常出现的“咽”与“嗌”，按教材注释其正确区分是</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(24, 'A', false)"><span class="opt-key">A</span><span>二者均指气管</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(24, 'B', false)"><span class="opt-key">B</span><span>咽指咽喉，嗌指食管</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(24, 'C', false)"><span class="opt-key">C</span><span>咽指食管，嗌多指咽头部</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(24, 'D', false)"><span class="opt-key">D</span><span>咽指鼻咽，嗌指口腔</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(24, 'E', false)"><span class="opt-key">E</span><span>二者均指舌根</span></button>
+  </div>
+  <details class="ans-details" id="det-24">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：C</strong><br>教材 p.160/180/181 注释：咽指食管（食道），嗌多指咽头部。</div>  </details>
+</div>
+<div class="card" data-qid="25" data-type="single">
+  <div class="q-head"><div class="q-text"><span class="q-badge">单选 · 1分</span>25. 耳前“耳门、听宫、听会”三穴取穴时均应张口，它们从上到下的归经顺序是</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(25, 'A', false)"><span class="opt-key">A</span><span>胆经、小肠经、三焦经</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(25, 'B', false)"><span class="opt-key">B</span><span>三焦经、小肠经、胆经</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(25, 'C', false)"><span class="opt-key">C</span><span>小肠经、三焦经、胆经</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(25, 'D', false)"><span class="opt-key">D</span><span>三焦经、胆经、小肠经</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(25, 'E', false)"><span class="opt-key">E</span><span>胃经、小肠经、胆经</span></button>
+  </div>
+  <details class="ans-details" id="det-25">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：B</strong><br>口诀“三小胆”：耳门（三焦）、听宫（小肠）、听会（胆）。</div>  </details>
+</div>
+<div class="card" data-qid="26" data-type="single">
+  <div class="q-head"><div class="q-text"><span class="q-badge">单选 · 1分</span>26. 针刺哑门、风府穴时，正确的进针方向和注意事项是</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(26, 'A', false)"><span class="opt-key">A</span><span>向鼻尖方向斜刺，可深刺 1.5 寸</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(26, 'B', false)"><span class="opt-key">B</span><span>向上方直刺，防伤脊髓</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(26, 'C', false)"><span class="opt-key">C</span><span>向下颌方向缓慢刺入 0.5～1 寸，切不可向上深刺，防伤延髓</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(26, 'D', false)"><span class="opt-key">D</span><span>向耳垂方向平刺 1.2 寸</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(26, 'E', false)"><span class="opt-key">E</span><span>垂直深刺至得气即可</span></button>
+  </div>
+  <details class="ans-details" id="det-26">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：C</strong><br>哑门、风府严禁向上深刺，以免刺入枕骨大孔误伤延髓（教材 p.375–376）。</div>  </details>
+</div>
+<div class="card" data-qid="27" data-type="single">
+  <div class="q-head"><div class="q-text"><span class="q-badge">单选 · 1分</span>27. 下列腧穴中，与中脘（脐上 4 寸）处于同一水平线上的是</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(27, 'A', false)"><span class="opt-key">A</span><span>天枢、大横</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(27, 'B', false)"><span class="opt-key">B</span><span>阴都、梁门</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(27, 'C', false)"><span class="opt-key">C</span><span>气海、水道</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(27, 'D', false)"><span class="opt-key">D</span><span>关元、归来</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(27, 'E', false)"><span class="opt-key">E</span><span>幽门、不容</span></button>
+  </div>
+  <details class="ans-details" id="det-27">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：B</strong><br>脐上 4 寸水平：任脉中脘、肾经阴都（旁开 0.5 寸）、胃经梁门（旁开 2 寸）。</div>  </details>
+</div>
+<div class="card" data-qid="28" data-type="single">
+  <div class="q-head"><div class="q-text"><span class="q-badge">单选 · 1分</span>28. 下列关于三阴交穴定位与操作的描述，正确的是</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(28, 'A', false)"><span class="opt-key">A</span><span>内踝尖上 3 寸，胫骨内侧缘前际，孕妇禁用</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(28, 'B', false)"><span class="opt-key">B</span><span>内踝尖上 3 寸，胫骨内侧缘后际，孕妇慎用</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(28, 'C', false)"><span class="opt-key">C</span><span>外踝尖上 3 寸，腓骨前缘，孕妇慎用</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(28, 'D', false)"><span class="opt-key">D</span><span>内踝尖上 2 寸，跟腱前缘，孕妇慎用</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(28, 'E', false)"><span class="opt-key">E</span><span>内踝尖上 5 寸，胫骨内侧缘后际，孕妇慎用</span></button>
+  </div>
+  <details class="ans-details" id="det-28">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：B</strong><br>三阴交：内踝尖上 3 寸，胫骨内侧缘后际，孕妇慎用（教材 p.168）。</div>  </details>
+</div>
+<div class="card" data-qid="29" data-type="single">
+  <div class="q-head"><div class="q-text"><span class="q-badge">单选 · 1分</span>29. 手太阳小肠经的起穴和止穴分别是</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(29, 'A', false)"><span class="opt-key">A</span><span>少冲、极泉</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(29, 'B', false)"><span class="opt-key">B</span><span>少泽、听宫</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(29, 'C', false)"><span class="opt-key">C</span><span>商阳、迎香</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(29, 'D', false)"><span class="opt-key">D</span><span>关冲、丝竹空</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(29, 'E', false)"><span class="opt-key">E</span><span>涌泉、俞府</span></button>
+  </div>
+  <details class="ans-details" id="det-29">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：B</strong><br>手太阳小肠经首穴少泽，末穴听宫，左右各 19 穴（教材 p.193）。</div>  </details>
+</div>
+<div class="card" data-qid="30" data-type="single">
+  <div class="q-head"><div class="q-text"><span class="q-badge">单选 · 1分</span>30. 位于外踝尖上 8 寸，条口外，距胫骨前缘二横指，临床善治痰多咳嗽的胃经络穴是</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(30, 'A', false)"><span class="opt-key">A</span><span>足三里</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(30, 'B', false)"><span class="opt-key">B</span><span>上巨虚</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(30, 'C', false)"><span class="opt-key">C</span><span>下巨虚</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(30, 'D', false)"><span class="opt-key">D</span><span>丰隆</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(30, 'E', false)"><span class="opt-key">E</span><span>解溪</span></button>
+  </div>
+  <details class="ans-details" id="det-30">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：D</strong><br>丰隆为足阳明胃经络穴，主治咳嗽、哮喘、痰多（教材 p.153）。</div>  </details>
+</div>
+<div class="shared-opts"><strong>五输穴主治与脉气（31～35题）</strong></div>
+<div class="card" data-qid="31" data-type="match">
+  <div class="q-head"><div class="q-text"><span class="q-badge">配伍 · 1分</span>31. 经气“所出”之处，主治心下满、神志昏迷的是</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(31, 'A', false)"><span class="opt-key">A</span><span>井穴</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(31, 'B', false)"><span class="opt-key">B</span><span>荥穴</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(31, 'C', false)"><span class="opt-key">C</span><span>输穴</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(31, 'D', false)"><span class="opt-key">D</span><span>经穴</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(31, 'E', false)"><span class="opt-key">E</span><span>合穴</span></button>
+  </div>
+  <details class="ans-details" id="det-31">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：A</strong><br>所出为井，井主心下满，常治神志昏迷。</div>  </details>
+</div>
+<div class="card" data-qid="32" data-type="match">
+  <div class="q-head"><div class="q-text"><span class="q-badge">配伍 · 1分</span>32. 经气“所溜”之处，主治身热的是</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(32, 'A', false)"><span class="opt-key">A</span><span>井穴</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(32, 'B', false)"><span class="opt-key">B</span><span>荥穴</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(32, 'C', false)"><span class="opt-key">C</span><span>输穴</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(32, 'D', false)"><span class="opt-key">D</span><span>经穴</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(32, 'E', false)"><span class="opt-key">E</span><span>合穴</span></button>
+  </div>
+  <details class="ans-details" id="det-32">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：B</strong><br>所溜为荥，荥主身热。</div>  </details>
+</div>
+<div class="card" data-qid="33" data-type="match">
+  <div class="q-head"><div class="q-text"><span class="q-badge">配伍 · 1分</span>33. 经气“所注”之处，主治体重节痛的是</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(33, 'A', false)"><span class="opt-key">A</span><span>井穴</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(33, 'B', false)"><span class="opt-key">B</span><span>荥穴</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(33, 'C', false)"><span class="opt-key">C</span><span>输穴</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(33, 'D', false)"><span class="opt-key">D</span><span>经穴</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(33, 'E', false)"><span class="opt-key">E</span><span>合穴</span></button>
+  </div>
+  <details class="ans-details" id="det-33">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：C</strong><br>所注为输，俞主体重节痛。</div>  </details>
+</div>
+<div class="card" data-qid="34" data-type="match">
+  <div class="q-head"><div class="q-text"><span class="q-badge">配伍 · 1分</span>34. 经气“所行为”之处，主治喘咳寒热及“浮肿者治其经”的是</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(34, 'A', false)"><span class="opt-key">A</span><span>井穴</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(34, 'B', false)"><span class="opt-key">B</span><span>荥穴</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(34, 'C', false)"><span class="opt-key">C</span><span>输穴</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(34, 'D', false)"><span class="opt-key">D</span><span>经穴</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(34, 'E', false)"><span class="opt-key">E</span><span>合穴</span></button>
+  </div>
+  <details class="ans-details" id="det-34">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：D</strong><br>所行为经，经主喘咳寒热。</div>  </details>
+</div>
+<div class="card" data-qid="35" data-type="match">
+  <div class="q-head"><div class="q-text"><span class="q-badge">配伍 · 1分</span>35. 经气“所入”之处，主治逆气而泄的是</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(35, 'A', false)"><span class="opt-key">A</span><span>井穴</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(35, 'B', false)"><span class="opt-key">B</span><span>荥穴</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(35, 'C', false)"><span class="opt-key">C</span><span>输穴</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(35, 'D', false)"><span class="opt-key">D</span><span>经穴</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(35, 'E', false)"><span class="opt-key">E</span><span>合穴</span></button>
+  </div>
+  <details class="ans-details" id="det-35">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：E</strong><br>所入为合，合主逆气而泄。</div>  </details>
+</div>
+<div class="shared-opts"><strong>“五脏六腑皆令人咳”六腑下合穴配伍（36～40题）</strong></div>
+<div class="card" data-qid="36" data-type="match">
+  <div class="q-head"><div class="q-text"><span class="q-badge">配伍 · 1分</span>36. 治疗胃咳（咳而呕），按“治腑治其合”应首选</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(36, 'A', false)"><span class="opt-key">A</span><span>上巨虚</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(36, 'B', false)"><span class="opt-key">B</span><span>下巨虚</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(36, 'C', false)"><span class="opt-key">C</span><span>委中</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(36, 'D', false)"><span class="opt-key">D</span><span>足三里</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(36, 'E', false)"><span class="opt-key">E</span><span>阳陵泉</span></button>
+  </div>
+  <details class="ans-details" id="det-36">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：D</strong><br>胃下合穴＝足三里。</div>  </details>
+</div>
+<div class="card" data-qid="37" data-type="match">
+  <div class="q-head"><div class="q-text"><span class="q-badge">配伍 · 1分</span>37. 治疗大肠咳（咳而遗失），按“治腑治其合”应首选</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(37, 'A', false)"><span class="opt-key">A</span><span>上巨虚</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(37, 'B', false)"><span class="opt-key">B</span><span>下巨虚</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(37, 'C', false)"><span class="opt-key">C</span><span>委中</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(37, 'D', false)"><span class="opt-key">D</span><span>足三里</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(37, 'E', false)"><span class="opt-key">E</span><span>阳陵泉</span></button>
+  </div>
+  <details class="ans-details" id="det-37">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：A</strong><br>大肠下合穴＝上巨虚。</div>  </details>
+</div>
+<div class="card" data-qid="38" data-type="match">
+  <div class="q-head"><div class="q-text"><span class="q-badge">配伍 · 1分</span>38. 治疗小肠咳（咳而失气），按“治腑治其合”应首选</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(38, 'A', false)"><span class="opt-key">A</span><span>上巨虚</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(38, 'B', false)"><span class="opt-key">B</span><span>下巨虚</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(38, 'C', false)"><span class="opt-key">C</span><span>委中</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(38, 'D', false)"><span class="opt-key">D</span><span>足三里</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(38, 'E', false)"><span class="opt-key">E</span><span>阳陵泉</span></button>
+  </div>
+  <details class="ans-details" id="det-38">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：B</strong><br>小肠下合穴＝下巨虚。</div>  </details>
+</div>
+<div class="card" data-qid="39" data-type="match">
+  <div class="q-head"><div class="q-text"><span class="q-badge">配伍 · 1分</span>39. 治疗胆咳（咳呕胆汁），按“治腑治其合”应首选</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(39, 'A', false)"><span class="opt-key">A</span><span>上巨虚</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(39, 'B', false)"><span class="opt-key">B</span><span>下巨虚</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(39, 'C', false)"><span class="opt-key">C</span><span>委中</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(39, 'D', false)"><span class="opt-key">D</span><span>足三里</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(39, 'E', false)"><span class="opt-key">E</span><span>阳陵泉</span></button>
+  </div>
+  <details class="ans-details" id="det-39">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：E</strong><br>胆下合穴＝阳陵泉。</div>  </details>
+</div>
+<div class="card" data-qid="40" data-type="match">
+  <div class="q-head"><div class="q-text"><span class="q-badge">配伍 · 1分</span>40. 治疗膀胱咳（咳而遗溺），按“治腑治其合”应首选</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(40, 'A', false)"><span class="opt-key">A</span><span>上巨虚</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(40, 'B', false)"><span class="opt-key">B</span><span>下巨虚</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(40, 'C', false)"><span class="opt-key">C</span><span>委中</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(40, 'D', false)"><span class="opt-key">D</span><span>足三里</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(40, 'E', false)"><span class="opt-key">E</span><span>阳陵泉</span></button>
+  </div>
+  <details class="ans-details" id="det-40">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：C</strong><br>膀胱下合穴＝委中。</div>  </details>
+</div>
+<div class="card" data-qid="41" data-type="multi">
+  <div class="q-head"><div class="q-text"><span class="q-badge">多选 · 2分</span>41. 下列属于奇经八脉的有（多选）</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(41, 'A', true)"><span class="opt-key">A</span><span>督脉、任脉</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(41, 'B', true)"><span class="opt-key">B</span><span>冲脉、带脉</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(41, 'C', true)"><span class="opt-key">C</span><span>阳跷脉、阴跷脉</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(41, 'D', true)"><span class="opt-key">D</span><span>阳维脉、阴维脉</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(41, 'E', true)"><span class="opt-key">E</span><span>脾之大络</span></button>
+  </div>
+  <details class="ans-details" id="det-41">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：ABCD</strong><br>奇经八脉包括督、任、冲、带、阳跷、阴跷、阳维、阴维；脾之大络属十五络脉。</div>  </details>
+</div>
+<div class="card" data-qid="42" data-type="multi">
+  <div class="q-head"><div class="q-text"><span class="q-badge">多选 · 2分</span>42. 下列经脉（或络脉）中，循行联系至“舌本”的有（多选）</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(42, 'A', true)"><span class="opt-key">A</span><span>足太阴脾经</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(42, 'B', true)"><span class="opt-key">B</span><span>足少阴肾经</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(42, 'C', true)"><span class="opt-key">C</span><span>手少阴心经络脉（通里）</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(42, 'D', true)"><span class="opt-key">D</span><span>督脉</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(42, 'E', true)"><span class="opt-key">E</span><span>手阳明大肠经</span></button>
+  </div>
+  <details class="ans-details" id="det-42">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：ABCD</strong><br>脾经连舌本散舌下、肾经挟舌本、心经络脉通里系舌本、督脉入系舌本。</div>  </details>
+</div>
+<div class="card" data-qid="43" data-type="multi">
+  <div class="q-head"><div class="q-text"><span class="q-badge">多选 · 2分</span>43. 下列腧穴中，教材【主治】明确记载可治疗“咳嗽”的有（多选）</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(43, 'A', true)"><span class="opt-key">A</span><span>肺俞</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(43, 'B', true)"><span class="opt-key">B</span><span>厥阴俞</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(43, 'C', true)"><span class="opt-key">C</span><span>心俞</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(43, 'D', true)"><span class="opt-key">D</span><span>太溪</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(43, 'E', true)"><span class="opt-key">E</span><span>定喘</span></button>
+  </div>
+  <details class="ans-details" id="det-43">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：ABCDE</strong><br>教材原文中此五穴的【主治】均明确包含“咳嗽”。</div>  </details>
+</div>
+<div class="card" data-qid="44" data-type="multi">
+  <div class="q-head"><div class="q-text"><span class="q-badge">多选 · 2分</span>44. 下列关于睛明穴的定位与针刺操作，正确的有（多选）</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(44, 'A', true)"><span class="opt-key">A</span><span>位于目内眦内上方眶内侧壁凹陷中</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(44, 'B', true)"><span class="opt-key">B</span><span>嘱患者闭目，押手轻轻固定眼球</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(44, 'C', true)"><span class="opt-key">C</span><span>靠眶内缘缓慢直刺 0.3～0.8 寸</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(44, 'D', true)"><span class="opt-key">D</span><span>可大幅度提插捻转以增强针感</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(44, 'E', true)"><span class="opt-key">E</span><span>出针后按压针孔片刻以防出血血肿，不宜灸</span></button>
+  </div>
+  <details class="ans-details" id="det-44">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：ABCE</strong><br>睛明严禁提插捻转，防损伤血管引起眼眶血肿（教材 p.221）。</div>  </details>
+</div>
+<div class="card" data-qid="45" data-type="multi">
+  <div class="q-head"><div class="q-text"><span class="q-badge">多选 · 2分</span>45. 下列属于十四经腕关节横纹上的三阴三阳腧穴有（多选）</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(45, 'A', true)"><span class="opt-key">A</span><span>太渊</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(45, 'B', true)"><span class="opt-key">B</span><span>大陵</span></button>
+    <button type="button" class="opt" data-opt="C" onclick="selectOpt(45, 'C', true)"><span class="opt-key">C</span><span>神门</span></button>
+    <button type="button" class="opt" data-opt="D" onclick="selectOpt(45, 'D', true)"><span class="opt-key">D</span><span>阳溪</span></button>
+    <button type="button" class="opt" data-opt="E" onclick="selectOpt(45, 'E', true)"><span class="opt-key">E</span><span>阳池、阳谷</span></button>
+  </div>
+  <details class="ans-details" id="det-45">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：ABCDE</strong><br>腕掌侧：太渊/大陵/神门；腕背侧：阳溪/阳池/阳谷。</div>  </details>
+</div>
+<div class="card" data-qid="46" data-type="judge">
+  <div class="q-head"><div class="q-text"><span class="q-badge">判断 · 1分</span>46. 阴经的五输穴五行配属顺序为“木、火、土、金、水”，阳经为“金、水、木、火、土”。</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(46, 'A', false)"><span class="opt-key">A</span><span>正确（√）</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(46, 'B', false)"><span class="opt-key">B</span><span>错误（×）</span></button>
+  </div>
+  <details class="ans-details" id="det-46">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：A</strong><br>正确。阴井木、阳井金，按五行相生排列（教材 p.72）。</div>  </details>
+</div>
+<div class="card" data-qid="47" data-type="judge">
+  <div class="q-head"><div class="q-text"><span class="q-badge">判断 · 1分</span>47. “阴经之输并于原”，所以阴经的输穴就是原穴，阳经则在输穴之外另立原穴。</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(47, 'A', false)"><span class="opt-key">A</span><span>正确（√）</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(47, 'B', false)"><span class="opt-key">B</span><span>错误（×）</span></button>
+  </div>
+  <details class="ans-details" id="det-47">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：A</strong><br>正确（教材 p.73）。</div>  </details>
+</div>
+<div class="card" data-qid="48" data-type="judge">
+  <div class="q-head"><div class="q-text"><span class="q-badge">判断 · 1分</span>48. 奇经八脉中的“一源三歧”是指任脉、督脉、带脉三脉皆起于胞中。</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(48, 'A', false)"><span class="opt-key">A</span><span>正确（√）</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(48, 'B', false)"><span class="opt-key">B</span><span>错误（×）</span></button>
+  </div>
+  <details class="ans-details" id="det-48">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：B</strong><br>错误。应为任脉、督脉、冲脉三脉（教材 p.53）。</div>  </details>
+</div>
+<div class="card" data-qid="49" data-type="judge">
+  <div class="q-head"><div class="q-text"><span class="q-badge">判断 · 1分</span>49. 手阳明大肠经入上齿中，足阳明胃经入下齿中。</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(49, 'A', false)"><span class="opt-key">A</span><span>正确（√）</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(49, 'B', false)"><span class="opt-key">B</span><span>错误（×）</span></button>
+  </div>
+  <details class="ans-details" id="det-49">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：B</strong><br>错误。记反了：手阳明大肠经入下齿中，足阳明胃经入上齿中。</div>  </details>
+</div>
+<div class="card" data-qid="50" data-type="judge">
+  <div class="q-head"><div class="q-text"><span class="q-badge">判断 · 1分</span>50. 十四经脉的气血流注次序与十二经脉完全相同，不需要考虑任脉和督脉。</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(50, 'A', false)"><span class="opt-key">A</span><span>正确（√）</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(50, 'B', false)"><span class="opt-key">B</span><span>错误（×）</span></button>
+  </div>
+  <details class="ans-details" id="det-50">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：B</strong><br>错误。十四经脉流注必须加上任脉、督脉的贯通（老师特别提醒看清题干）。</div>  </details>
+</div>
+<div class="card" data-qid="51" data-type="judge">
+  <div class="q-head"><div class="q-text"><span class="q-badge">判断 · 1分</span>51. 养老穴取穴时应掌心向下按尺骨头最高点，再手掌旋后（掌心向胸），当手指滑入的骨缝中取之。</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(51, 'A', false)"><span class="opt-key">A</span><span>正确（√）</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(51, 'B', false)"><span class="opt-key">B</span><span>错误（×）</span></button>
+  </div>
+  <details class="ans-details" id="det-51">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：A</strong><br>正确（教材 p.205）。</div>  </details>
+</div>
+<div class="card" data-qid="52" data-type="judge">
+  <div class="q-head"><div class="q-text"><span class="q-badge">判断 · 1分</span>52. 按照“阴病治阳，阳病治阴”原则，五脏病多取背俞穴，六腑病多取募穴。</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(52, 'A', false)"><span class="opt-key">A</span><span>正确（√）</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(52, 'B', false)"><span class="opt-key">B</span><span>错误（×）</span></button>
+  </div>
+  <details class="ans-details" id="det-52">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：A</strong><br>正确（教材 p.76–77）。</div>  </details>
+</div>
+<div class="card" data-qid="53" data-type="judge">
+  <div class="q-head"><div class="q-text"><span class="q-badge">判断 · 1分</span>53. 《素问·咳论》指出“五脏六腑皆令人咳，非独肺也”，治疗上“治脏者治其俞，治腑者治其合，浮肿者治其经”。</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(53, 'A', false)"><span class="opt-key">A</span><span>正确（√）</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(53, 'B', false)"><span class="opt-key">B</span><span>错误（×）</span></button>
+  </div>
+  <details class="ans-details" id="det-53">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：A</strong><br>正确。</div>  </details>
+</div>
+<div class="card" data-qid="54" data-type="judge">
+  <div class="q-head"><div class="q-text"><span class="q-badge">判断 · 1分</span>54. 针刺天突穴时，应垂直向深部直刺 1.5 寸以直达病所。</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(54, 'A', false)"><span class="opt-key">A</span><span>正确（√）</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(54, 'B', false)"><span class="opt-key">B</span><span>错误（×）</span></button>
+  </div>
+  <details class="ans-details" id="det-54">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：B</strong><br>错误。先直刺 0.2 寸，再沿胸骨柄后缘、气管前缘向下缓慢刺入 0.5～1 寸（教材 p.398）。</div>  </details>
+</div>
+<div class="card" data-qid="55" data-type="judge">
+  <div class="q-head"><div class="q-text"><span class="q-badge">判断 · 1分</span>55. 足太阴脾经起于隐白穴，止于大包穴，左右各 21 穴。</div></div>
+  <div class="options">
+    <button type="button" class="opt" data-opt="A" onclick="selectOpt(55, 'A', false)"><span class="opt-key">A</span><span>正确（√）</span></button>
+    <button type="button" class="opt" data-opt="B" onclick="selectOpt(55, 'B', false)"><span class="opt-key">B</span><span>错误（×）</span></button>
+  </div>
+  <details class="ans-details" id="det-55">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>正确答案：A</strong><br>正确（教材 p.158）。</div>  </details>
+</div>
+<div class="card" data-qid="56" data-type="subjective">
+  <div class="q-head"><div class="q-text"><span class="q-badge">主观题 · 6分</span>56. 【简答题 · 6分】简述十二经脉的衔接（交接）规律。</div></div>
+  <details class="ans-details" id="det-56">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>参考答案与采分点</strong><br>1. 阴经与阳经（表里经）在四肢末端衔接：肺-大肠(食指)、心-小肠(小指)、心包-三焦(无名指)、胃-脾(足大趾内侧)、膀胱-肾(足小趾)、胆-肝(足大趾外侧)。<br>2. 阳经与阳经（同名阳经）在头面部衔接：手足阳明(鼻旁)、手足太阳(目内眦)、手足少阳(目外眦)。<br>3. 阴经与阴经（手足三阴经）在胸部衔接：脾-心(心中)、肾-心包(胸中)、肝-肺(肺中)。</div>  </details>
+</div>
+<div class="card" data-qid="57" data-type="subjective">
+  <div class="q-head"><div class="q-text"><span class="q-badge">主观题 · 6分</span>57. 【简答题 · 6分】写出十四经脉中 10 个带“阳”字的腧穴名称，并写出 5 组四肢上相距 2 寸的腧穴。</div></div>
+  <details class="ans-details" id="det-57">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>参考答案与采分点</strong><br><strong>10个带“阳”字穴位</strong>：商阳、阳溪、阳池、三阳络、阳谷、阳白、阳陵泉、阳交、阳辅、冲阳、腰阳关、至阳、会阳、委阳（任选10个）。<br><strong>5组四肢相距2寸</strong>：①大陵-内关 ②阳池-外关 ③曲池-手三里 ④太溪-复溜 ⑤上巨虚-条口（注意必须在四肢部）。</div>  </details>
+</div>
+<div class="card" data-qid="58" data-type="subjective">
+  <div class="q-head"><div class="q-text"><span class="q-badge">主观题 · 6分</span>58. 【简答题 · 6分】任选 3 个常用特殊腧穴（如列缺、养老、金门），写出归经、定位、主治及针刺操作。</div></div>
+  <details class="ans-details" id="det-58">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>参考答案与采分点</strong><br>① <strong>列缺</strong>（肺经，络穴/通任脉）：腕掌侧远端横纹上1.5寸，拇短伸肌腱与拇长展肌腱之间。治咳嗽气喘、头痛项强、齿痛咽痛。向上斜刺0.3～0.5寸。<br>② <strong>养老</strong>（小肠经，郄穴）：腕背横纹上1寸，尺骨头桡侧凹陷中。治目视不明、肩臂痛不举。掌心向胸直刺或斜刺0.5～0.8寸。<br>③ <strong>金门</strong>（膀胱经，郄穴）：外踝前缘直下，骰骨下缘凹陷中。治头痛、小儿惊风、腰痛、足踝肿痛。直刺0.3～0.5寸。</div>  </details>
+</div>
+<div class="card" data-qid="59" data-type="subjective">
+  <div class="q-head"><div class="q-text"><span class="q-badge">主观题 · 7分</span>59. 【简答题 · 7分】简述“五脏六腑皆令人咳，非独肺也”的针灸选穴原则，并写出五脏咳与六腑咳的核心对应取穴。</div></div>
+  <details class="ans-details" id="det-59">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>参考答案与采分点</strong><br><strong>总原则</strong>：“治脏者治其俞，治腑者治其合，浮肿者治其经”。<br><strong>五脏咳（输/原穴 + 背俞穴）</strong>：肺（太渊、肺俞）、心（神门/大陵、心俞/厥阴俞）、肝（太冲、肝俞）、脾（太白、脾俞）、肾（太溪、肾俞）。<br><strong>六腑咳（下合穴）</strong>：胃（足三里）、胆（阳陵泉）、大肠（上巨虚）、小肠（下巨虚）、膀胱（委中）、三焦（委阳）。</div>  </details>
+</div>
+<div class="card" data-qid="60" data-type="subjective">
+  <div class="q-head"><div class="q-text"><span class="q-badge">主观题 · 15分</span>60. 【病案分析 · 15分】男，35岁，受凉后咳嗽阵作3天，咯痰清稀偏多，伴咽痒、恶风寒、鼻塞流涕，脉浮紧（诊断：咳嗽）。请回答：① 选至少 5 个穴位（≥3 条经脉）；② 归经与定位；③ 取穴依据。</div></div>
+  <details class="ans-details" id="det-60">    <summary class="ans-sum">查看答案 / 教材解析</summary>    <div class="exp-box show"><strong>参考答案与采分点</strong><br><strong>① 选穴</strong>：肺俞（膀胱经）、列缺（肺经）、合谷（大肠经）、丰隆（胃经）、风门（膀胱经）或天突（任脉）。<br><strong>② 定位</strong>：肺俞（T3棘突下旁开1.5寸）；列缺（腕掌侧横纹上1.5寸，虎口交叉食指尖下）；合谷（第2掌骨桡侧中点）；丰隆（外踝尖上8寸，胫骨前缘二横指）；风门（T2棘突下旁开1.5寸）。<br><strong>③ 取穴依据</strong>：肺俞（背俞穴近治，宣肺止咳）；列缺+合谷（表里原络配穴，远道宣肺解表利咽）；丰隆（胃经络穴，健脾化痰止咳）；风门（交会穴，祛风解表）。</div>  </details>
+</div>
+</div>
+  </section>
+
+  <!-- TAB 2: COUGH -->
+  <section id="panel-cough" class="panel">
+    <div class="note-box">
+      <strong>《素问·咳论》总纲</strong>：“五脏六腑皆令人咳，非独肺也。”<br>
+      <strong>核心治则</strong>：<strong>治脏者治其俞</strong>（五脏输/原穴 + 背俞穴），<strong>治腑者治其合</strong>（六腑下合穴，教材 p.80 原文引用），<strong>浮肿者治其经</strong>（各经经穴，“经主喘咳寒热”）。
+    </div>
+
+    <div class="sec-title">一、五脏咳对应取穴（治脏者治其俞）</div>
+    <div class="kv-grid">
+      <div class="kv-item">
+        <div class="kv-title">1. 肺咳 <span class="tag green">咳而喘息有音</span></div>
+        <div><strong>输/原穴</strong>：太渊（腕横纹桡侧，桡动脉搏动处，脉会）</div>
+        <div><strong>背俞/募穴</strong>：肺俞（T3旁1.5寸） + 中府（第1肋间隙，前正中线旁6寸）</div>
+        <div><strong>经穴</strong>：经渠（腕上1寸）</div>
+        <div><strong>常用配穴</strong>：尺泽（合，实证泻子）、孔最（郄，咯血）、列缺（络，通任脉）、鱼际（荥）</div>
+      </div>
+      <div class="kv-item">
+        <div class="kv-title">2. 心咳 <span class="tag green">咳则心痛，喉中介介如梗</span></div>
+        <div><strong>输/原穴</strong>：神门（腕横纹尺侧端）；心包代心受邪取大陵</div>
+        <div><strong>背俞/募穴</strong>：心俞（T5旁1.5寸）、<strong>厥阴俞</strong>（T4旁1.5寸，教材主治含咳嗽） + 巨阙 / 膻中（气会）</div>
+        <div><strong>经穴</strong>：灵道（心经）/ 间使（心包经）</div>
+        <div><strong>常用配穴</strong>：内关（络，通阴维）、天池、天泉</div>
+      </div>
+      <div class="kv-item">
+        <div class="kv-title">3. 肝咳 <span class="tag green">咳则两胁下痛，木火刑金</span></div>
+        <div><strong>输/原穴</strong>：太冲（第1、2跖骨结合部前方凹陷）</div>
+        <div><strong>背俞/募穴</strong>：肝俞（T9旁1.5寸） + 期门（第6肋间隙，旁开4寸）</div>
+        <div><strong>经穴</strong>：中封（内踝前）</div>
+        <div><strong>常用配穴</strong>：行间（荥穴，清肝火犯肺）</div>
+      </div>
+      <div class="kv-item">
+        <div class="kv-title">4. 脾咳 <span class="tag green">咳则右胁下痛，痰湿蕴肺</span></div>
+        <div><strong>输/原穴</strong>：太白（第1跖趾关节近端赤白肉际）</div>
+        <div><strong>背俞/募穴</strong>：脾俞（T11旁1.5寸） + 章门（脏会，第11肋游离端下际）</div>
+        <div><strong>经穴</strong>：商丘（内踝前下方）</div>
+        <div><strong>常用配穴</strong>：丰隆（胃经络穴，化痰止咳要穴）、三阴交、阴陵泉</div>
+      </div>
+      <div class="kv-item">
+        <div class="kv-title">5. 肾咳 <span class="tag green">咳则腰背相引而痛，肾不纳气</span></div>
+        <div><strong>输/原穴</strong>：太溪（内踝尖与跟腱间凹陷，教材主治明确含咳嗽、气喘、咳血）</div>
+        <div><strong>背俞/募穴</strong>：肾俞（L2旁1.5寸） + 京门（第12肋游离端下际）</div>
+        <div><strong>经穴</strong>：复溜（内踝尖上2寸，治浮肿盗汗）</div>
+        <div><strong>常用配穴</strong>：照海（配列缺治咽喉肺病）、涌泉、俞府/彧中/神藏（肾经胸穴均治咳喘）</div>
+      </div>
+    </div>
+
+    <div class="sec-title">二、六腑咳对应取穴（治腑者治其合）</div>
+    <div class="kv-grid">
+      <div class="kv-item">
+        <div class="kv-title">1. 胃咳（咳而呕）</div>
+        <div><strong>下合穴</strong>：<strong>足三里</strong>（犊鼻下3寸，胫骨前缘一横指）</div>
+        <div><strong>募/俞/配穴</strong>：中脘（胃募/腑会）、胃俞（T12旁1.5寸）、丰隆（化痰）、内关（降逆）</div>
+      </div>
+      <div class="kv-item">
+        <div class="kv-title">2. 胆咳（咳呕胆汁）</div>
+        <div><strong>下合穴</strong>：<strong>阳陵泉</strong>（腓骨头前下方凹陷，筋会）</div>
+        <div><strong>募/俞/配穴</strong>：日月（第7肋间隙旁4寸）、胆俞（T10旁1.5寸）、太冲</div>
+      </div>
+      <div class="kv-item">
+        <div class="kv-title">3. 大肠咳（咳而遗失）</div>
+        <div><strong>下合穴</strong>：<strong>上巨虚</strong>（犊鼻下6寸，胫骨前缘一横指）</div>
+        <div><strong>募/俞/配穴</strong>：天枢（脐旁2寸）、大肠俞（L4旁1.5寸）、合谷（原穴，配列缺原络配穴）</div>
+      </div>
+      <div class="kv-item">
+        <div class="kv-title">4. 小肠咳（咳而失气）</div>
+        <div><strong>下合穴</strong>：<strong>下巨虚</strong>（犊鼻下9寸，胫骨前缘一横指）</div>
+        <div><strong>募/俞/配穴</strong>：关元（脐下3寸）、小肠俞（平第1骶后孔旁1.5寸）、肩中俞（治咳嗽）</div>
+      </div>
+      <div class="kv-item">
+        <div class="kv-title">5. 膀胱咳（咳而遗溺）</div>
+        <div><strong>下合穴</strong>：<strong>委中</strong>（腘横纹中点）</div>
+        <div><strong>募/俞/配穴</strong>：中极（脐下4寸）、膀胱俞（平第2骶后孔旁1.5寸）、风门、大杼</div>
+      </div>
+      <div class="kv-item">
+        <div class="kv-title">6. 三焦咳（咳而腹满，不欲饮食）</div>
+        <div><strong>下合穴</strong>：<strong>委阳</strong>（腘横纹上，股二头肌腱内侧缘）</div>
+        <div><strong>募/俞/配穴</strong>：石门（脐下2寸）、三焦俞（L1旁1.5寸）、膻中（气会）</div>
+      </div>
+    </div>
+
+    <div class="sec-title">三、任督及奇穴止咳通治要穴</div>
+    <div class="card">
+      <div><strong>任脉</strong>：天突（胸骨上窝中央）、膻中（平第4肋间隙，气会）、璇玑、华盖、紫宫、玉堂</div>
+      <div style="margin-top:6px;"><strong>督脉</strong>：大椎（C7棘突下，解表止咳）、身柱（T3棘突下）、灵台（T6棘突下）</div>
+      <div style="margin-top:6px;"><strong>奇穴</strong>：定喘（C7棘突下旁开0.5寸）、颈百劳、四缝（小儿百日咳）</div>
+    </div>
+  </section>
+
+  <!-- TAB 3: NOTES -->
+  <section id="panel-notes" class="panel">
+    <details class="acc" open>
+      <summary>1. 绪言与经络总论高频考点</summary>
+      <div class="acc-body">
+        <ul>
+          <li><strong>三次大总结</strong>：《黄帝内经》→《针灸甲乙经》（皇甫谧，349穴，现存最早针灸专著）→《针灸大成》（杨继洲，359穴）。</li>
+          <li><strong>其他必背著作</strong>：最早经络文献＝马王堆帛书《十一脉灸经》/《脉书》；第一部腧穴专著＝《黄帝明堂经》；孙思邈《千金要方》首载阿是穴与指寸法；清·李学川《针灸逢源》定 <strong>361 穴</strong>。</li>
+          <li><strong>四肢分布特例</strong>：足厥阴肝经在小腿下半部行于足太阴之前，至<strong>内踝上 8 寸</strong>交叉到足太阴之后。</li>
+          <li><strong>十二经脉交接</strong>：表里经在四肢末端；同名阳经在头面（阳明鼻旁、太阳目内眦、少阳目外眦）；手足三阴在胸（脾心→心中，肾心包→胸中，肝肺→肺中）。</li>
+          <li><strong>十二经别</strong>：离、入、出、合，突出<strong>心与头</strong>的重要性。</li>
+          <li><strong>奇经八脉</strong>：督、任、冲、带、阳跷、阴跷、阳维、阴维；任督冲“一源三歧”起于胞中。</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>2. 特定穴核心速记（占 8–9 分）</summary>
+      <div class="acc-body">
+        <ul>
+          <li><strong>五输穴</strong>：所出为井、所溜为荥、所注为输、所行为经、所入为合。阴井木、阳井金。主治：<strong>井主心下满，荥主身热，俞主体重节痛，经主喘咳寒热，合主逆气而泄</strong>。</li>
+          <li><strong>原穴</strong>：阴经“以输为原”（太渊、大陵、神门、太白、太冲、太溪）；阳经另立（合谷、阳池、腕骨、冲阳、丘墟、京骨）。</li>
+          <li><strong>十六郄穴</strong>：治急性病；阴经多治血证（孔最治咳血），阳经多治痛证（梁丘治胃痛）。</li>
+          <li><strong>背俞穴顺序</strong>：T3肺、<strong>T4厥阴（心包）</strong>、T5心、T9肝、T10胆、T11脾、T12胃、L1三焦、L2肾、L4大肠、S1小肠、S2膀胱。</li>
+          <li><strong>八会穴</strong>：脏章门、腑中脘、气膻中、血膈俞、筋阳陵泉、脉太渊、骨大杼、髓悬钟（绝骨）。</li>
+          <li><strong>八脉交会穴</strong>：公孙(冲)+内关(阴维)→心胸胃；后溪(督)+申脉(阳跷)→目内眦颈项肩；外关(阳维)+足临泣(带)→目外眦耳颊肩；列缺(任)+照海(阴跷)→肺系咽喉胸膈。</li>
+          <li><strong>下合穴</strong>：胃足三里、大肠上巨虚、小肠下巨虚、胆阳陵泉、膀胱委中、三焦委阳。</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>3. 骨度分寸表必背数字（2 道选择）</summary>
+      <div class="acc-body">
+        <ul>
+          <li><strong>头部</strong>：前后发际正中 <strong>12 寸</strong>；印堂至前发际 <strong>3 寸</strong>；大椎至后发际 <strong>3 寸</strong>；两头维间 <strong>9 寸</strong>；两完骨间 <strong>9 寸</strong>。</li>
+          <li><strong>胸腹背</strong>：天突至胸剑联合 <strong>9 寸</strong>，胸剑联合至脐中 <strong>8 寸</strong>，脐中至耻骨联合上缘 <strong>5 寸</strong>（9-8-5）；两乳头间 <strong>8 寸</strong>；两肩胛骨内缘间 <strong>6 寸</strong>。</li>
+          <li><strong>四肢</strong>：腋纹头至肘横纹 <strong>9 寸</strong>；肘横纹至腕横纹 <strong>12 寸</strong>；大转子至腘横纹 <strong>19 寸</strong>；耻骨联合至股骨内上髁上缘 <strong>18 寸</strong>；胫骨内侧髁下至内踝尖 <strong>13 寸</strong>；腘横纹至外踝尖 <strong>16 寸</strong>。</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>4. 循行原文、咽/嗌区分与特殊取穴</summary>
+      <div class="acc-body">
+        <ul>
+          <li><strong>入下齿中</strong>：手阳明大肠经（交人中左之右右之左）；<strong>入上齿中</strong>：足阳明胃经。</li>
+          <li><strong>出肩解，绕肩胛，交肩上</strong>：手太阳小肠经。</li>
+          <li><strong>过舌本的经脉</strong>：足太阴脾经（连舌本散舌下）、足少阴肾经（挟舌本）、手少阴心经络脉通里（系舌本）、督脉（入系舌本）。</li>
+          <li><strong>咽 vs 嗌</strong>：咽＝食管；嗌＝多指咽头部。</li>
+          <li><strong>耳前三穴（张口取，三小胆）</strong>：耳门（三焦）、听宫（小肠）、听会（胆）。</li>
+          <li><strong>安全禁区</strong>：睛明（闭目轻推眼球，不提插捻转，不宜灸）；哑门/风府（向下颌方向缓刺 0.5–1 寸，严禁向上深刺伤延髓）；天突（先直刺 0.2 寸再沿胸骨柄后缘向下刺 0.5–1 寸）。</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>5. 课后综合归纳题速记（简答题库）</summary>
+      <div class="acc-body">
+        <ul>
+          <li><strong>与中脘（脐上4寸）同水平</strong>：中脘（任）、阴都（肾，旁0.5寸）、梁门（胃，旁2寸）。</li>
+          <li><strong>腕横纹三阴三阳 6 穴</strong>：掌侧太渊/大陵/神门；背侧阳溪/阳池/阳谷。</li>
+          <li><strong>10 个带“阳”字穴位</strong>：商阳、阳溪、阳池、三阳络、阳谷、阳白、阳陵泉、阳交、阳辅、冲阳、腰阳关、至阳、会阳、委阳。</li>
+          <li><strong>5 组四肢相距 2 寸</strong>：大陵-内关、阳池-外关、曲池-手三里、太溪-复溜、上巨虚-条口。</li>
+          <li><strong>三阴经起止穴</strong>：肺(中府-少商)、心(极泉-少冲)、心包(天池-中冲)；脾(隐白-大包)、肾(涌泉-俞府)、肝(大敦-期门)。</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>6. 病案分析三问万能模板（咳嗽 & 腰痛）</summary>
+      <div class="acc-body">
+        <p><strong>答题铁律</strong>：① 至少选 <strong>5 个穴位</strong>，且至少来自 <strong>3 条不同经脉</strong>；② 写清归经与教材定位（或简便取穴）；③ 写清取穴依据（特定穴 / 近治 / 远治 / 特殊作用）。</p>
+        <p><strong>【咳嗽模板】</strong>肺俞（膀胱经，背俞近治）+ 列缺（肺经，络穴通任脉）+ 合谷（大肠经，原络配穴解表）+ 丰隆（胃经络穴，化痰止咳）+ 天突（任脉，局部降气止咳）。</p>
+        <p><strong>【腰痛模板】</strong>肾俞（膀胱经，L2旁1.5寸，背俞近治）+ 委中（膀胱经，腘横纹中点，腰背委中求）+ 腰阳关（督脉，L4棘突下，局部近治）+ 后溪（小肠经，通督脉治脊中腰痛）+ 腰痛点（奇穴，专治急性腰扭伤）。</p>
+      </div>
+    </details>
+  </section>
+</main>
+
+<div class="bottom-bar js-only" id="bottom-bar">
+  <div class="score-info">客观题：<span id="score-val">0</span> / 60 分 <small id="done-val" style="color:var(--muted);font-weight:400;">(已答 0/55)</small></div>
+  <div class="bar-btns">
+    <button class="bar-btn reset" onclick="resetQuiz()">重置</button>
+    <button class="bar-btn submit" onclick="submitQuiz()">交卷批改</button>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [
+  // 一、A型单选 (1-30)
+  {id:1, type:'single', score:1, q:'在针灸学发展史上，被称为“现存最早的针灸学专著”，并对针灸学进行第二次大总结的著作是', opts:['《黄帝内经》','《难经》','《针灸甲乙经》','《针灸大成》','《黄帝明堂经》'], ans:['C'], exp:'魏晋皇甫谧《针灸甲乙经》载经穴349个，是现存最早针灸学专著，为第二次总结（第一次《内经》，第三次明·杨继洲《针灸大成》）。'},
+  {id:2, type:'single', score:1, q:'下列哪部著作首次确定了 361 个经穴，并一直沿用至现代？', opts:['《铜人腧穴针灸图经》','《针灸大成》','《针灸甲乙经》','《十四经发挥》','《针灸逢源》'], ans:['E'], exp:'清·李学川《针灸逢源》载经穴361个，沿用至今（教材 p.43）。'},
+  {id:3, type:'single', score:1, q:'十二经脉在四肢分布中，足厥阴肝经与足太阴脾经发生交叉、位置互换的部位是', opts:['内踝上 3 寸','内踝上 5 寸','内踝上 7 寸','内踝上 8 寸','膝关节内侧'], ans:['D'], exp:'在小腿下半部及足部，足厥阴排在足太阴之前，至内踝上 8 寸处交叉到足太阴之后（教材 p.49–50）。'},
+  {id:4, type:'single', score:1, q:'下列关于十二经脉衔接（交接）规律的叙述，错误的是', opts:['手太阴肺经与手阳明大肠经在食指端交接','手足阳明经在鼻旁交接','手足太阳经在目内眦交接','足太阴脾经与手少阴心经在心中交接','足少阴肾经与手太阴肺经在肺中交接'], ans:['E'], exp:'应为足厥阴肝经与手太阴肺经交接于肺中；足少阴肾经与手厥阴心包经交接于胸中（教材 p.52）。'},
+  {id:5, type:'single', score:1, q:'十二经别“离、入、出、合”的分布特点，在生理功能上特别突出了哪两个部位的重要性？', opts:['肺与胸','心与头','脾与胃','肝与肾','胸与腹'], ans:['B'], exp:'十二经别沟通表里两经，加强脏腑联系，突出了心和头的重要性（教材 p.54）。'},
+  {id:6, type:'single', score:1, q:'既能治疗泄泻，又能治疗便秘，最能体现腧穴“双向良性调节”特殊作用的腧穴是', opts:['至阴','天枢','睛明','迎香','养老'], ans:['B'], exp:'天枢泄泻可止泻、便秘可通便，体现双向调节作用（教材 p.67）。'},
+  {id:7, type:'single', score:1, q:'下列属于足三阴经共同主治病症的是', opts:['咽喉病、热病','侧头、胁肋病','前阴病、妇科病','后头、项背病','胸部、神志病'], ans:['C'], exp:'足三阴经（脾、肝、肾）在分经主治规律中共主前阴病、妇科病。'},
+  {id:8, type:'single', score:1, q:'根据《难经·六十八难》，五输穴中主治“喘咳寒热”的是', opts:['井穴','荥穴','输穴','经穴','合穴'], ans:['D'], exp:'井主心下满，荥主身热，俞主体重节痛，经主喘咳寒热，合主逆气而泄（教材 p.72）。'},
+  {id:9, type:'single', score:1, q:'根据《难经·六十九难》“虚则补其母，实则泻其子”原则，肺经实证咳嗽应选用', opts:['少商','鱼际','太渊','经渠','尺泽'], ans:['E'], exp:'肺属金，金生水，实则泻其子，取肺经合水穴尺泽；虚则补其母取太渊（教材 p.72）。'},
+  {id:10, type:'single', score:1, q:'下列原络配穴组合中，配对正确的是', opts:['太渊配列缺','合谷配列缺','太冲配阳陵泉','神门配内关','太溪配昆仑'], ans:['B'], exp:'大肠经原穴合谷 + 表里经（肺经）络穴列缺，构成原络配穴。'},
+  {id:11, type:'single', score:1, q:'阴经郄穴多用于治疗血证，下列专治急性咳血的肺经郄穴是', opts:['尺泽','孔最','列缺','中都','梁丘'], ans:['B'], exp:'孔最为手太阴肺经郄穴，阴经郄穴多治血证，如孔最治咳血（教材 p.74）。'},
+  {id:12, type:'single', score:1, q:'位于第 4 胸椎棘突下，后正中线旁开 1.5 寸的背俞穴是', opts:['肺俞','心俞','厥阴俞','督俞','膈俞'], ans:['C'], exp:'T3 肺俞、T4 厥阴俞（心包之背俞穴）、T5 心俞，切勿弄混（教材 p.228）。'},
+  {id:13, type:'single', score:1, q:'下列募穴中，位于任脉（单穴）的是', opts:['中府','期门','章门','天枢','膻中'], ans:['E'], exp:'膻中（心包募）在任脉为单穴；中府/期门/章门/天枢均为双穴（教材 p.76）。'},
+  {id:14, type:'single', score:1, q:'八会穴中，“脉会”和“气会”分别是', opts:['太渊、膻中','膈俞、膻中','太渊、中脘','阳陵泉、大杼','章门、中脘'], ans:['A'], exp:'脉会太渊，气会膻中（教材 p.77）。'},
+  {id:15, type:'single', score:1, q:'下列八脉交会穴配对中，主治“肺系、咽喉、胸膈”疾患的是', opts:['公孙配内关','后溪配申脉','外关配足临泣','列缺拍照海','内关配列缺'], ans:['D'], exp:'列缺（通任脉）配照海（通阴跷脉）治咽喉、胸膈、肺病及阴虚内热（教材 p.78）。'},
+  {id:16, type:'single', score:1, q:'《素问·咳论》云：“五脏六腑皆令人咳，非独肺也。”其中“治腑者，治其合”指的是选用', opts:['背俞穴','募穴','下合穴','原穴','络穴'], ans:['C'], exp:'教材 p.80 原文引《素问·咳论》“治府者，治其合”，说明下合穴是治疗六腑病症的主要穴位。'},
+  {id:17, type:'single', score:1, q:'根据“治腑者治其合”，治疗三焦咳（咳而腹满，不欲饮食）应首选的下合穴是', opts:['上巨虚','下巨虚','委中','委阳','阳陵泉'], ans:['D'], exp:'三焦下合穴为委阳（腘横纹上，股二头肌腱内侧缘，教材 p.79）。'},
+  {id:18, type:'single', score:1, q:'根据“治脏者治其俞”，治疗肝咳（咳则两胁下痛）最常选用的本经输（原）穴与背俞穴是', opts:['太白、脾俞','太冲、肝俞','太溪、肾俞','神门、心俞','太渊、肺俞'], ans:['B'], exp:'肝经输/原穴为太冲，肝背俞穴为肝俞（T9 旁开 1.5 寸）。'},
+  {id:19, type:'single', score:1, q:'骨度分寸法中，胸剑联合中点至脐中、脐中至耻骨联合上缘的折量寸分别是', opts:['9 寸、8 寸','8 寸、5 寸','9 寸、5 寸','8 寸、6 寸','12 寸、5 寸'], ans:['B'], exp:'胸腹骨度“9-8-5”：天突至胸剑联合 9 寸，胸剑联合至脐中 8 寸，脐中至耻骨联合上缘 5 寸。'},
+  {id:20, type:'single', score:1, q:'骨度分寸法中，前发际正中至后发际正中、两额角发际（头维）之间的折量寸分别是', opts:['12 寸、9 寸','12 寸、8 寸','14 寸、9 寸','12 寸、6 寸','18 寸、9 寸'], ans:['A'], exp:'前后发际正中 12 寸，两额角发际（头维）之间 9 寸。'},
+  {id:21, type:'single', score:1, q:'《灵枢·经脉》原文中，循行“入下齿中，还出挟口，交人中，左之右，右之左”的经脉是', opts:['足阳明胃经','手阳明大肠经','手太阳小肠经','足少阳胆经','手少阳三焦经'], ans:['B'], exp:'手阳明大肠经入下齿中，足阳明胃经入上齿中（教材 p.104）。'},
+  {id:22, type:'single', score:1, q:'《灵枢·经脉》原文中，“出肩解，绕肩胛，交肩上”描述的是哪条经脉的循行？', opts:['手阳明大肠经','手少阳三焦经','手太阳小肠经','足太阳膀胱经','足少阳胆经'], ans:['C'], exp:'手太阳小肠经“出肩解，绕肩胛，交肩上”（教材 p.193）。'},
+  {id:23, type:'single', score:1, q:'下列经脉中，在《灵枢·经脉》原文里“入肺中，循喉咙，挟舌本”的是', opts:['足太阴脾经','足厥阴肝经','足少阴肾经','手太阴肺经','手少阴心经'], ans:['C'], exp:'足少阴肾经“从肾上贯肝膈，入肺中，循喉咙，挟舌本”（教材 p.253）。'},
+  {id:24, type:'single', score:1, q:'经脉原文中常出现的“咽”与“嗌”，按教材注释其正确区分是', opts:['二者均指气管','咽指咽喉，嗌指食管','咽指食管，嗌多指咽头部','咽指鼻咽，嗌指口腔','二者均指舌根'], ans:['C'], exp:'教材 p.160/180/181 注释：咽指食管（食道），嗌多指咽头部。'},
+  {id:25, type:'single', score:1, q:'耳前“耳门、听宫、听会”三穴取穴时均应张口，它们从上到下的归经顺序是', opts:['胆经、小肠经、三焦经','三焦经、小肠经、胆经','小肠经、三焦经、胆经','三焦经、胆经、小肠经','胃经、小肠经、胆经'], ans:['B'], exp:'口诀“三小胆”：耳门（三焦）、听宫（小肠）、听会（胆）。'},
+  {id:26, type:'single', score:1, q:'针刺哑门、风府穴时，正确的进针方向和注意事项是', opts:['向鼻尖方向斜刺，可深刺 1.5 寸','向上方直刺，防伤脊髓','向下颌方向缓慢刺入 0.5～1 寸，切不可向上深刺，防伤延髓','向耳垂方向平刺 1.2 寸','垂直深刺至得气即可'], ans:['C'], exp:'哑门、风府严禁向上深刺，以免刺入枕骨大孔误伤延髓（教材 p.375–376）。'},
+  {id:27, type:'single', score:1, q:'下列腧穴中，与中脘（脐上 4 寸）处于同一水平线上的是', opts:['天枢、大横','阴都、梁门','气海、水道','关元、归来','幽门、不容'], ans:['B'], exp:'脐上 4 寸水平：任脉中脘、肾经阴都（旁开 0.5 寸）、胃经梁门（旁开 2 寸）。'},
+  {id:28, type:'single', score:1, q:'下列关于三阴交穴定位与操作的描述，正确的是', opts:['内踝尖上 3 寸，胫骨内侧缘前际，孕妇禁用','内踝尖上 3 寸，胫骨内侧缘后际，孕妇慎用','外踝尖上 3 寸，腓骨前缘，孕妇慎用','内踝尖上 2 寸，跟腱前缘，孕妇慎用','内踝尖上 5 寸，胫骨内侧缘后际，孕妇慎用'], ans:['B'], exp:'三阴交：内踝尖上 3 寸，胫骨内侧缘后际，孕妇慎用（教材 p.168）。'},
+  {id:29, type:'single', score:1, q:'手太阳小肠经的起穴和止穴分别是', opts:['少冲、极泉','少泽、听宫','商阳、迎香','关冲、丝竹空','涌泉、俞府'], ans:['B'], exp:'手太阳小肠经首穴少泽，末穴听宫，左右各 19 穴（教材 p.193）。'},
+  {id:30, type:'single', score:1, q:'位于外踝尖上 8 寸，条口外，距胫骨前缘二横指，临床善治痰多咳嗽的胃经络穴是', opts:['足三里','上巨虚','下巨虚','丰隆','解溪'], ans:['D'], exp:'丰隆为足阳明胃经络穴，主治咳嗽、哮喘、痰多（教材 p.153）。'},
+
+  // 二、B型配伍 (31-40)
+  {id:31, type:'match', group:'五输穴主治与脉气（31～35题）', score:1, q:'经气“所出”之处，主治心下满、神志昏迷的是', opts:['井穴','荥穴','输穴','经穴','合穴'], ans:['A'], exp:'所出为井，井主心下满，常治神志昏迷。'},
+  {id:32, type:'match', score:1, q:'经气“所溜”之处，主治身热的是', opts:['井穴','荥穴','输穴','经穴','合穴'], ans:['B'], exp:'所溜为荥，荥主身热。'},
+  {id:33, type:'match', score:1, q:'经气“所注”之处，主治体重节痛的是', opts:['井穴','荥穴','输穴','经穴','合穴'], ans:['C'], exp:'所注为输，俞主体重节痛。'},
+  {id:34, type:'match', score:1, q:'经气“所行为”之处，主治喘咳寒热及“浮肿者治其经”的是', opts:['井穴','荥穴','输穴','经穴','合穴'], ans:['D'], exp:'所行为经，经主喘咳寒热。'},
+  {id:35, type:'match', score:1, q:'经气“所入”之处，主治逆气而泄的是', opts:['井穴','荥穴','输穴','经穴','合穴'], ans:['E'], exp:'所入为合，合主逆气而泄。'},
+
+  {id:36, type:'match', group:'“五脏六腑皆令人咳”六腑下合穴配伍（36～40题）', score:1, q:'治疗胃咳（咳而呕），按“治腑治其合”应首选', opts:['上巨虚','下巨虚','委中','足三里','阳陵泉'], ans:['D'], exp:'胃下合穴＝足三里。'},
+  {id:37, type:'match', score:1, q:'治疗大肠咳（咳而遗失），按“治腑治其合”应首选', opts:['上巨虚','下巨虚','委中','足三里','阳陵泉'], ans:['A'], exp:'大肠下合穴＝上巨虚。'},
+  {id:38, type:'match', score:1, q:'治疗小肠咳（咳而失气），按“治腑治其合”应首选', opts:['上巨虚','下巨虚','委中','足三里','阳陵泉'], ans:['B'], exp:'小肠下合穴＝下巨虚。'},
+  {id:39, type:'match', score:1, q:'治疗胆咳（咳呕胆汁），按“治腑治其合”应首选', opts:['上巨虚','下巨虚','委中','足三里','阳陵泉'], ans:['E'], exp:'胆下合穴＝阳陵泉。'},
+  {id:40, type:'match', score:1, q:'治疗膀胱咳（咳而遗溺），按“治腑治其合”应首选', opts:['上巨虚','下巨虚','委中','足三里','阳陵泉'], ans:['C'], exp:'膀胱下合穴＝委中。'},
+
+  // 三、X型多选 (41-45)
+  {id:41, type:'multi', score:2, q:'下列属于奇经八脉的有（多选）', opts:['督脉、任脉','冲脉、带脉','阳跷脉、阴跷脉','阳维脉、阴维脉','脾之大络'], ans:['A','B','C','D'], exp:'奇经八脉包括督、任、冲、带、阳跷、阴跷、阳维、阴维；脾之大络属十五络脉。'},
+  {id:42, type:'multi', score:2, q:'下列经脉（或络脉）中，循行联系至“舌本”的有（多选）', opts:['足太阴脾经','足少阴肾经','手少阴心经络脉（通里）','督脉','手阳明大肠经'], ans:['A','B','C','D'], exp:'脾经连舌本散舌下、肾经挟舌本、心经络脉通里系舌本、督脉入系舌本。'},
+  {id:43, type:'multi', score:2, q:'下列腧穴中，教材【主治】明确记载可治疗“咳嗽”的有（多选）', opts:['肺俞','厥阴俞','心俞','太溪','定喘'], ans:['A','B','C','D','E'], exp:'教材原文中此五穴的【主治】均明确包含“咳嗽”。'},
+  {id:44, type:'multi', score:2, q:'下列关于睛明穴的定位与针刺操作，正确的有（多选）', opts:['位于目内眦内上方眶内侧壁凹陷中','嘱患者闭目，押手轻轻固定眼球','靠眶内缘缓慢直刺 0.3～0.8 寸','可大幅度提插捻转以增强针感','出针后按压针孔片刻以防出血血肿，不宜灸'], ans:['A','B','C','E'], exp:'睛明严禁提插捻转，防损伤血管引起眼眶血肿（教材 p.221）。'},
+  {id:45, type:'multi', score:2, q:'下列属于十四经腕关节横纹上的三阴三阳腧穴有（多选）', opts:['太渊','大陵','神门','阳溪','阳池、阳谷'], ans:['A','B','C','D','E'], exp:'腕掌侧：太渊/大陵/神门；腕背侧：阳溪/阳池/阳谷。'},
+
+  // 四、判断题 (46-55)
+  {id:46, type:'judge', score:1, q:'阴经的五输穴五行配属顺序为“木、火、土、金、水”，阳经为“金、水、木、火、土”。', opts:['正确（√）','错误（×）'], ans:['A'], exp:'正确。阴井木、阳井金，按五行相生排列（教材 p.72）。'},
+  {id:47, type:'judge', score:1, q:'“阴经之输并于原”，所以阴经的输穴就是原穴，阳经则在输穴之外另立原穴。', opts:['正确（√）','错误（×）'], ans:['A'], exp:'正确（教材 p.73）。'},
+  {id:48, type:'judge', score:1, q:'奇经八脉中的“一源三歧”是指任脉、督脉、带脉三脉皆起于胞中。', opts:['正确（√）','错误（×）'], ans:['B'], exp:'错误。应为任脉、督脉、冲脉三脉（教材 p.53）。'},
+  {id:49, type:'judge', score:1, q:'手阳明大肠经入上齿中，足阳明胃经入下齿中。', opts:['正确（√）','错误（×）'], ans:['B'], exp:'错误。记反了：手阳明大肠经入下齿中，足阳明胃经入上齿中。'},
+  {id:50, type:'judge', score:1, q:'十四经脉的气血流注次序与十二经脉完全相同，不需要考虑任脉和督脉。', opts:['正确（√）','错误（×）'], ans:['B'], exp:'错误。十四经脉流注必须加上任脉、督脉的贯通（老师特别提醒看清题干）。'},
+  {id:51, type:'judge', score:1, q:'养老穴取穴时应掌心向下按尺骨头最高点，再手掌旋后（掌心向胸），当手指滑入的骨缝中取之。', opts:['正确（√）','错误（×）'], ans:['A'], exp:'正确（教材 p.205）。'},
+  {id:52, type:'judge', score:1, q:'按照“阴病治阳，阳病治阴”原则，五脏病多取背俞穴，六腑病多取募穴。', opts:['正确（√）','错误（×）'], ans:['A'], exp:'正确（教材 p.76–77）。'},
+  {id:53, type:'judge', score:1, q:'《素问·咳论》指出“五脏六腑皆令人咳，非独肺也”，治疗上“治脏者治其俞，治腑者治其合，浮肿者治其经”。', opts:['正确（√）','错误（×）'], ans:['A'], exp:'正确。'},
+  {id:54, type:'judge', score:1, q:'针刺天突穴时，应垂直向深部直刺 1.5 寸以直达病所。', opts:['正确（√）','错误（×）'], ans:['B'], exp:'错误。先直刺 0.2 寸，再沿胸骨柄后缘、气管前缘向下缓慢刺入 0.5～1 寸（教材 p.398）。'},
+  {id:55, type:'judge', score:1, q:'足太阴脾经起于隐白穴，止于大包穴，左右各 21 穴。', opts:['正确（√）','错误（×）'], ans:['A'], exp:'正确（教材 p.158）。'},
+
+  // 五、简答与病案 (56-60)
+  {id:56, type:'subjective', score:6, q:'【简答题 · 6分】简述十二经脉的衔接（交接）规律。', exp:'1. 阴经与阳经（表里经）在四肢末端衔接：肺-大肠(食指)、心-小肠(小指)、心包-三焦(无名指)、胃-脾(足大趾内侧)、膀胱-肾(足小趾)、胆-肝(足大趾外侧)。<br>2. 阳经与阳经（同名阳经）在头面部衔接：手足阳明(鼻旁)、手足太阳(目内眦)、手足少阳(目外眦)。<br>3. 阴经与阴经（手足三阴经）在胸部衔接：脾-心(心中)、肾-心包(胸中)、肝-肺(肺中)。'},
+  {id:57, type:'subjective', score:6, q:'【简答题 · 6分】写出十四经脉中 10 个带“阳”字的腧穴名称，并写出 5 组四肢上相距 2 寸的腧穴。', exp:'<strong>10个带“阳”字穴位</strong>：商阳、阳溪、阳池、三阳络、阳谷、阳白、阳陵泉、阳交、阳辅、冲阳、腰阳关、至阳、会阳、委阳（任选10个）。<br><strong>5组四肢相距2寸</strong>：①大陵-内关 ②阳池-外关 ③曲池-手三里 ④太溪-复溜 ⑤上巨虚-条口（注意必须在四肢部）。'},
+  {id:58, type:'subjective', score:6, q:'【简答题 · 6分】任选 3 个常用特殊腧穴（如列缺、养老、金门），写出归经、定位、主治及针刺操作。', exp:'① <strong>列缺</strong>（肺经，络穴/通任脉）：腕掌侧远端横纹上1.5寸，拇短伸肌腱与拇长展肌腱之间。治咳嗽气喘、头痛项强、齿痛咽痛。向上斜刺0.3～0.5寸。<br>② <strong>养老</strong>（小肠经，郄穴）：腕背横纹上1寸，尺骨头桡侧凹陷中。治目视不明、肩臂痛不举。掌心向胸直刺或斜刺0.5～0.8寸。<br>③ <strong>金门</strong>（膀胱经，郄穴）：外踝前缘直下，骰骨下缘凹陷中。治头痛、小儿惊风、腰痛、足踝肿痛。直刺0.3～0.5寸。'},
+  {id:59, type:'subjective', score:7, q:'【简答题 · 7分】简述“五脏六腑皆令人咳，非独肺也”的针灸选穴原则，并写出五脏咳与六腑咳的核心对应取穴。', exp:'<strong>总原则</strong>：“治脏者治其俞，治腑者治其合，浮肿者治其经”。<br><strong>五脏咳（输/原穴 + 背俞穴）</strong>：肺（太渊、肺俞）、心（神门/大陵、心俞/厥阴俞）、肝（太冲、肝俞）、脾（太白、脾俞）、肾（太溪、肾俞）。<br><strong>六腑咳（下合穴）</strong>：胃（足三里）、胆（阳陵泉）、大肠（上巨虚）、小肠（下巨虚）、膀胱（委中）、三焦（委阳）。'},
+  {id:60, type:'subjective', score:15, q:'【病案分析 · 15分】男，35岁，受凉后咳嗽阵作3天，咯痰清稀偏多，伴咽痒、恶风寒、鼻塞流涕，脉浮紧（诊断：咳嗽）。请回答：① 选至少 5 个穴位（≥3 条经脉）；② 归经与定位；③ 取穴依据。', exp:'<strong>① 选穴</strong>：肺俞（膀胱经）、列缺（肺经）、合谷（大肠经）、丰隆（胃经）、风门（膀胱经）或天突（任脉）。<br><strong>② 定位</strong>：肺俞（T3棘突下旁开1.5寸）；列缺（腕掌侧横纹上1.5寸，虎口交叉食指尖下）；合谷（第2掌骨桡侧中点）；丰隆（外踝尖上8寸，胫骨前缘二横指）；风门（T2棘突下旁开1.5寸）。<br><strong>③ 取穴依据</strong>：肺俞（背俞穴近治，宣肺止咳）；列缺+合谷（表里原络配穴，远道宣肺解表利咽）；丰隆（胃经络穴，健脾化痰止咳）；风门（交会穴，祛风解表）。'}
+];
+
+const STORAGE_KEY = 'jlxx_quiz_v1';
+let state = { answers: {}, submitted: false };
+try {
+  const saved = window.localStorage && localStorage.getItem(STORAGE_KEY);
+  if (saved) state = JSON.parse(saved);
+} catch (e) {
+  state = { answers: {}, submitted: false };
+}
+let currentFilter = 'all';
+
+function saveState() {
+  try {
+    if (window.localStorage) localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function switchTab(tab, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('bottom-bar').style.display = (tab === 'quiz') ? 'flex' : 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('#filter-pills .pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  renderQuiz();
+}
+
+function isCorrect(q) {
+  if (q.type === 'subjective') return null;
+  const u = (state.answers[q.id] || []).slice().sort().join('');
+  const a = q.ans.slice().sort().join('');
+  return u.length > 0 && u === a;
+}
+
+function selectOpt(qid, letter, isMulti) {
+  let cur = state.answers[qid] || [];
+  if (isMulti) {
+    if (cur.includes(letter)) cur = cur.filter(x => x !== letter);
+    else cur.push(letter);
+  } else {
+    cur = [letter];
+  }
+  state.answers[qid] = cur;
+  saveState();
+  renderQuiz();
+}
+
+function toggleExp(qid) {
+  const el = document.getElementById('exp-' + qid);
+  if (el) el.classList.toggle('show');
+}
+
+function submitQuiz() {
+  state.submitted = true;
+  saveState();
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetQuiz() {
+  if (!confirm('确定要清空所有做题记录重新开始吗？')) return;
+  state = { answers: {}, submitted: false };
+  saveState();
+  renderQuiz();
+}
+
+function updateScoreBar() {
+  let totalScore = 0, doneCount = 0;
+  QUESTIONS.forEach(q => {
+    if (q.type === 'subjective') return;
+    if ((state.answers[q.id] || []).length > 0) doneCount++;
+    if (state.submitted && isCorrect(q)) totalScore += q.score;
+  });
+  document.getElementById('score-val').textContent = state.submitted ? totalScore : '—';
+  document.getElementById('done-val').textContent = `(已答 ${doneCount}/55)`;
+}
+
+function renderQuiz() {
+  const container = document.getElementById('quiz-container');
+  const letters = ['A','B','C','D','E'];
+  const typeLabel = { single:'单选', match:'配伍', multi:'多选', judge:'判断', subjective:'主观题' };
+  let html = '';
+
+  const filtered = QUESTIONS.filter(q => {
+    if (currentFilter === 'all') return true;
+    if (currentFilter === 'wrong') return state.submitted && q.type !== 'subjective' && !isCorrect(q);
+    return q.type === currentFilter;
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">当前筛选下暂无题目（先点击右下角“交卷批改”即可查看错题哦）。</div>';
+    updateScoreBar();
+    return;
+  }
+
+  filtered.forEach(q => {
+    if (q.group) {
+      html += `<div class="shared-opts"><strong>${q.group}</strong></div>`;
+    }
+    const u = state.answers[q.id] || [];
+    const showResult = state.submitted && q.type !== 'subjective';
+
+    html += `<div class="card">
+      <div class="q-head">
+        <div class="q-text"><span class="q-badge">${typeLabel[q.type]} · ${q.score}分</span>${q.id}. ${q.q}</div>
+      </div>`;
+
+    if (q.type !== 'subjective') {
+      html += `<div class="options">`;
+      q.opts.forEach((optText, idx) => {
+        const L = letters[idx];
+        const chosen = u.includes(L);
+        const right = q.ans.includes(L);
+        let cls = 'opt';
+        if (showResult) {
+          if (right) cls += ' correct';
+          else if (chosen && !right) cls += ' wrong';
+        } else if (chosen) {
+          cls += ' selected';
+        }
+        html += `<button class="${cls}" onclick="selectOpt(${q.id}, '${L}', ${q.type === 'multi'})">
+          <span class="opt-key">${L}</span>
+          <span>${optText}</span>
+        </button>`;
+      });
+      html += `</div>`;
+    }
+
+    const ansDisplay = q.type === 'subjective' ? '参考答案与采分点' : ('正确答案：' + q.ans.join(''));
+    const autoShow = (showResult && !isCorrect(q)) ? ' show' : '';
+    const statusText = showResult
+      ? (isCorrect(q) ? '✓ 回答正确' : ('✗ 回答错误 · 答案 ' + q.ans.join('')))
+      : (q.type === 'multi' ? '可多选' : '');
+    const statusColor = showResult ? (isCorrect(q) ? 'var(--ok)' : 'var(--accent)') : 'var(--muted)';
+    html += `<div class="q-actions">
+        <span style="font-size:12px;color:${statusColor};font-weight:600;">${statusText}</span>
+        <button class="btn-sm" onclick="toggleExp(${q.id})">查看答案/解析</button>
+      </div>
+      <div class="exp-box${autoShow}" id="exp-${q.id}">
+        <strong>${ansDisplay}</strong><br>${q.exp}
+      </div>
+    </div>`;
+  });
+
+  container.innerHTML = html;
+  updateScoreBar();
+}
+
+document.body.classList.add('js-ready');
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', renderQuiz);
+} else {
+  renderQuiz();
+}
+</script>
+</body>
+</html>
